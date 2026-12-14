@@ -23,7 +23,7 @@ Medical device, diagnostics, and biotech teams manage design controls in **Jira*
 ## Key Capabilities (v3.0 Platinum Architecture)
 
 ### 1. Autonomous Background openFDA Trigger Monitor (`trigger`)
-Listens to `avi:jira:created:issue` and `avi:jira:updated:issue` in the background (with loop prevention via `event.selfGenerated` and per-`(issue, recall)` KVS deduplication). When an engineer creates or updates a ticket touching a regulated medical subsystem with an active **FDA Class I** recall parallel, MedTrace IQ **autonomously**:
+Listens to `avi:jira:created:issue` and `avi:jira:updated:issue` in the background (with loop prevention via `event.selfGenerated` and per-`(issue, recall)` KVS deduplication). When an engineer creates or updates a ticket touching a regulated medical subsystem and live **US openFDA Device Enforcement** (`api.fda.gov/device/enforcement.json`, preferring `Ongoing` status with fallback to historical Class I records; note FDA enforcement statuses are point-in-time snapshots) returns a matching **Class I** recall parallel, MedTrace IQ **autonomously**:
 - Applies the `medtrace-fda-hold` label via `api.asApp()`
 - Posts a structured ADF safety alert comment citing the exact FDA recall number, firm, and failure mode
 - Appends an immutable, **SHA-256 hash-chained** `AUTONOMOUS_FDA_ALERT` entry to the project audit ledger
